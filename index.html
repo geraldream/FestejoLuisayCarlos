@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Invitación</title>
+
+<!-- Open Graph para vista previa en WhatsApp/Messenger -->
+<meta property="og:title" content="Festejo Cumpleaños de Luisa y Carlos">
+<meta property="og:description" content="Sábado 21 de marzo 2026 · 20:00 hrs · Solana Petit Events">
+<meta property="og:image" content="https://geraldream.github.io/FestejoLuisayCarlos/Previo2.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geraldream.github.io/FestejoLuisayCarlos/">
+
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+.seccion{position:absolute;top:0;left:0;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;background:#000}
+#abrirBtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:30%;height:20%;cursor:pointer;background:transparent;border:none;z-index:10}
+.oculto{display:none}
+/* Video centrado en PC y móvil */
+#miVideo{max-width:100%;max-height:100%;object-fit:contain}
+/* Áreas clickeables adaptadas a proporción del video */
+#btnConfirmacion, #btnUbicacion{
+  display:none; position:absolute; cursor:pointer;
+}
+#btnConfirmacion{
+  left:13%; top:71%; width:35%; height:6%;
+}
+#btnUbicacion{
+  left:52%; top:71%; width:35%; height:6%;
+}
+</style>
+</head>
+<body>
+<!-- SECCIÓN 1: SOBRE -->
+<div id="seccion1" class="seccion">
+  <img src="Sobre Abrir.jpg" alt="Sobre Abrir" style="max-width:100%;max-height:100%;object-fit:contain">
+  <button id="abrirBtn"></button>
+</div>
+
+<!-- SECCIÓN 2: VIDEO + ÁREAS CLICKEABLES -->
+<div id="seccion2" class="seccion oculto">
+  <video id="miVideo" autoplay>
+    <source src="Invitacion-Disco.mp4" type="video/mp4">
+    Tu navegador no soporta video.
+  </video>
+
+  <!-- Botón Confirmación -->
+  <a id="btnConfirmacion" href="https://wa.me/525519162302?text=Hola%20Luisa%20y%20Carlos,%20quiero%20confirmar%20mi%20asistencia%20a%20su%20fiesta..."
+     target="_blank">
+  </a>
+
+  <!-- Botón Ubicación -->
+  <a id="btnUbicacion" href="https://maps.app.goo.gl/WoK1S6ZAddwjk1wt5"
+     target="_blank">
+  </a>
+</div>
+
+<script>
+abrirBtn.onclick=()=>{
+  seccion1.classList.add("oculto");
+  seccion2.classList.remove("oculto");
+  const video=document.getElementById("miVideo");
+  video.play();
+
+  // Mostrar botones a partir del segundo 30
+  video.addEventListener("timeupdate", ()=>{
+    if(video.currentTime >= 30){
+      document.getElementById("btnConfirmacion").style.display="block";
+      document.getElementById("btnUbicacion").style.display="block";
+    }
+  });
+};
+</script>
+</body>
+</html>
